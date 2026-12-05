@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Great Coffee Rating</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">☕</div>
+        <p class="eyebrow">THE COFFEE COMMUNITY</p>
+        <h1>The Great Coffee</h1>
+        <p class="tagline">Discover. Taste. Vote.</p>
+    </header>
+
+    <section class="stats">
+        <div class="stat-box">
+            <h2>{{ coffees|length }}</h2>
+            <p>Coffee Varieties</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ total_votes }}</h2>
+            <p>Total Votes</p>
+        </div>
+    </section>
+
+    <section class="intro">
+        <p class="eyebrow">YOUR OPINION MATTERS</p>
+        <h2>Find Your Favourite</h2>
+        <p>Vote for the coffee you love most.</p>
+    </section>
+
+    <section class="add-section">
+        <form action="{{ url_for('add_coffee') }}" method="POST">
+            <input
+                type="text"
+                name="name"
+                placeholder="Add a new coffee variety..."
+                maxlength="60"
+                required
+            >
+            <button type="submit" class="add-btn">Add Coffee +</button>
+        </form>
+    </section>
+
+    <section class="coffee-list">
+
+        {% for coffee in coffees %}
+
+        <div class="coffee-card">
+
+            <div class="coffee-icon">
+                {% if loop.index == 1 %}
+                    🏆
+                {% elif loop.index <= 3 %}
+                    ⭐
+                {% else %}
+                    ☕
+                {% endif %}
+            </div>
+
+            <div class="coffee-info">
+                <h3>{{ coffee.name }}</h3>
+                <p>{{ coffee.votes }} votes</p>
+            </div>
+
+            
+<div class="vote-area">
+
+    <form action="{{ url_for('vote', coffee_id=coffee.id) }}"
+          method="POST">
+        <input type="hidden" name="action" value="vote">
+        <button type="submit" class="vote-btn">+ Vote</button>
+    </form>
+
+    <form action="{{ url_for('vote', coffee_id=coffee.id) }}"
+          method="POST">
+        <input type="hidden" name="action" value="undo">
+        <button type="submit" class="undo-btn">Undo −1</button>
+    </form>
+
+</div>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <footer>
+        <p>Made with ☕ and love</p>
+        <p>© 2026 The Great Coffee Rating App</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
